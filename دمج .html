@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان دمج ذوي الاحتياجات الخاصة - تصحيح فوري</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .header-info {
+            text-align: center;
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            font-size: 1em;
+            border: 1px solid #bce8f1;
+        }
+        .section-title {
+            background-color: #34495e;
+            color: white;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background-color: #fafafa;
+            border-radius: 8px;
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 1.05em;
+            margin-bottom: 10px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .options label {
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            flex: 1 1 45%;
+            font-size: 0.95em;
+        }
+        .options label:hover {
+            background-color: #f0f0f0;
+        }
+        input[type="radio"] {
+            margin-left: 10px;
+            transform: scale(1.2);
+        }
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .correct-text { color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb; }
+        .incorrect-text { color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; }
+        
+        .option-correct { background-color: #d4edda !important; border-color: #27ae60 !important; color: #155724; }
+        .option-wrong { background-color: #f8d7da !important; border-color: #c0392b !important; color: #721c24; }
+        
+        .score-box {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #2980b9;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .essay-section {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ffeeba;
+            margin-top: 30px;
+        }
+        .essay-item {
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 15px;
+        }
+        .essay-item:last-child {
+            border-bottom: none;
+        }
+        .essay-q { font-weight: bold; margin-bottom: 10px; font-size: 1.1em; color: #856404; }
+        .essay-ans { background: #fff; padding: 15px; border-radius: 5px; border-right: 4px solid #ffc107; }
+
+        @media (max-width: 600px) {
+            .options label { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="score-box">الدرجة: <span id="live-score">0</span> / 25</div>
+
+<div class="container">
+    <h1>امتحان مادة دمج ذوي الاحتياجات الخاصة</h1>
+    <div class="header-info">
+        جامعة سوهاج - كلية التربية - قسم الصحة النفسية<br>
+        الفرقة: الثالثة | الزمن: ساعتان | الدور: يناير 2025/2026
+    </div>
+
+    <!-- السؤال الأول: اختيار من متعدد -->
+    <div class="section-title">السؤال الأول: اختر الإجابة الصحيحة (15 درجة)</div>
+    <div id="mcq-section"></div>
+
+    <!-- السؤال الثاني: صح وغلط -->
+    <div class="section-title">السؤال الثاني: ضع علامة (✓) أمام العبارة الصحيحة و (✗) أمام العبارة الخاطئة (10 درجات)</div>
+    <div id="tf-section"></div>
+
+    <!-- السؤال الثالث: مقالي -->
+    <div class="section-title">السؤال الثالث: أجب عن الأسئلة التالية (10 درجات)</div>
+    <div class="essay-section">
+        <div class="essay-item">
+            <div class="essay-q">1- اشرح باختصار مبررات نظام الدمج؟</div>
+            <div class="essay-ans">
+                <strong>الإجابة النموذجية:</strong><br>
+                - المبررات التربوية: توفير بيئة تعليمية طبيعية أكثر تفاعلاً.<br>
+                - المبررات الاجتماعية: إتاحة الفرصة للتفاعل الاجتماعي بين ذوي الإعاقة وأقرانهم العاديين.<br>
+                - المبررات النفسية: تعزيز مفهوم الذات والثقة بالنفس لدى المعاقين.<br>
+                - المبررات الاقتصادية: تقليل تكلفة إنشاء مؤسسات منفصلة وتوفير الموارد.<br>
+                - المبررات القانونية والأخلاقية: حق كل طفل في التعليم المتكافئ دون تمييز.
+            </div>
+        </div>
+        <div class="essay-item">
+            <div class="essay-q">2- اذكر دون شرح أسباب إلحاق ذوي الإعاقة بالمؤسسات الخاصة (العزل)؟</div>
+            <div class="essay-ans">
+                <strong>الإجابة النموذجية:</strong><br>
+                - عدم توفر الخدمات التأهيلية والتعليمية المناسبة في المدارس العادية.<br>
+                - شدة الإعاقة وحاجة الطالب لرعاية خاصة ومكثفة.<br>
+                - رفض المجتمع أو أولياء الأمور للطلاب ذوي الإعاقة في المدارس العادية.<br>
+                - قلة الكوادر التعليمية المدربة على التعامل مع حالات الإعاقة الشديدة.<br>
+                - عدم ملاءمة المباني المدرسية والمناهج للطلاب ذوي الإعاقة.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- بيانات أسئلة الاختيار من متعدد ---
+    const mcqs = [
+        { q: "1- هي البرامج التربوية المقدمة للأفراد غير العاديين بما يتناسب مع إعاقتهم لتنمية قدراتهم:", options: ["أ- التربية الخاصة", "ب- علم النفس الفئات الخاصة", "ج- التربية العادية", "د- الدمج"], answer: 0 },
+        { q: "2- من تصنيفات أشكال الدمج حسب الأنشطة والممارسات:", options: ["أ- الدمج الجزئي", "ب- الدمج الاجتماعي", "ج- الدمج الكلي", "د- لا شيء مما سبق"], answer: 1 },
+        { q: "3- من مزايا عزل ذوي الاحتياجات الخاصة:", options: ["أ- الحصول على الاهتمام الفردي", "ب- حجم الفصول أصغر", "ج- المعاناة من وصمة العار", "د- أ، ب معاً"], answer: 3 },
+        { q: "4- من فئات الإعاقة التي يتم دمجها في مدارس العاديين:", options: ["أ- الإعاقة الحركية", "ب- اضطراب طيف التوحد", "ج- صعوبات التعلم", "د- جميع ما سبق"], answer: 3 },
+        { q: "5- من مزايا الدمج لذوي الاحتياجات الخاصة:", options: ["أ- تحسين مفهوم الذات", "ب- قلة المهارات", "ج- قلة التفاعلات الاجتماعية", "د- سوء التوافق"], answer: 0 },
+        { q: "6- يشير مصطلح ......... إلى إبعاد المعاقين عن المؤسسات الخاصة، أو الداخلية في بيئات أقل تقييداً لحرياتهم:", options: ["أ- التربية العادية", "ب- توحيد المسار التعليمي", "ج- التحرر من المؤسسية", "د- التطبيع نحو"], answer: 2 },
+        { q: "7- تقوم ......... على افتراض أن الأطفال ذوي الإعاقات البسيطة مسئولية مشتركة لجميع المعلمين:", options: ["أ- التربية الخاصة", "ب- التربية العادية", "ج- توحيد المسار التعليمي", "د- لا شيء مما سبق"], answer: 2 },
+        { q: "8- يرى المؤيدون لنظام دمج ذوي الاحتياجات الخاصة أن الدمج:", options: ["أ- يقلل الفوارق الاجتماعية", "ب- التخلص من وصمة العار", "ج- يعطل سير المنهج", "د- أ، ب معاً"], answer: 3 },
+        { q: "9- من متطلبات نظام الدمج:", options: ["أ- إعداد المعلمين", "ب- التعرف على الاحتياجات", "ج- أ، ب معاً", "د- لا شيء مما سبق"], answer: 2 },
+        { q: "10- يعد برنامج ....................... من أكثر المستويات من حيث الدمج تبعا لفهم رينولدز:", options: ["أ- الفصل الدراسي العادي", "ب- الفصل الدراسي العادي مع غرفة المصادر", "ج- مدرسة تربية خاصة نهارية", "د- طيلة الوقت مع خدمات استشارية"], answer: 0 }, // بناءً على علامة (✓) على الخيار الأول
+        { q: "11- يتوقف اختيار البرنامج المناسب لتعليم ذوي الاحتياجات الخاصة على:", options: ["أ- التشخيص", "ب- تحديد الاحتياجات", "ج- تقييم البرامج", "د- جميع ما سبق"], answer: 3 },
+        { q: "12- من أهداف دمج ذوي الاحتياجات الخاصة:", options: ["أ- إزالة وصمة العار", "ب- زيادة التكاليف", "ج- توفير الفرص التربوية", "د- أ، ج معاً"], answer: 3 },
+        { q: "13- يقصد بالدمج:", options: ["أ- التحاق الطلاب المعاقين بالصفوف العادية بالأنشطة المدرسية كالرحلات والأنشطة الرياضية وحصص الفنون والموسيقى", "ب- الدمج الاجتماعي", "ج- الدمج الكلي", "د- لا شيء مما سبق"], answer: 0 },
+        { q: "14- من عوامل نجاح نظام الدمج الشامل:", options: ["أ- التفاعل بين الطلاب", "ب- عدم تقبل أولياء الأمور للدمج", "ج- توفير التسهيلات", "د- أ، ج معاً"], answer: 3 },
+        { q: "15- من التأثيرات السلبية لعزل ذوي الاحتياجات الخاصة:", options: ["أ- تحسن المهارات الاجتماعية", "ب- الإحساس بالاغتراب", "ج- زيادة السلوك التوافقي", "د- جميع ما سبق"], answer: 1 }
+    ];
+
+    // --- بيانات أسئلة الصح والخطأ ---
+    const tfs = [
+        { q: "1- من مبررات الدمج الجزئي أنه يدخل في اعتباره حاجة الطفل غير العادي إلى الخدمات الخاصة", answer: true }, // علامة صح
+        { q: "2- يعد الدمج المجتمعي أبسط أشكال الدمج", answer: true }, // علامة صح
+        { q: "3- تعد الإعاقات الشديدة من الشروط التي ينبغي توافرها في الطلاب القابلين للدمج", answer: false }, // علامة خطأ
+        { q: "4- يوجد ثلاثة اتجاهات داخل المجتمع نحو نظام الدمج", answer: true }, // علامة صح
+        { q: "5- من الاعتراضات على نظام الدمج أن انتقال الطالب المعاق لمسافة بعيدة لكي يصل إلى مدرسته", answer: true }, // علامة صح
+        { q: "6- يرى المعارضون لنظام الدمج أنه يخلق اتجاهات سلبية نحو المعاقين لدى أولياء أمور الطلاب العاديين", answer: true }, // علامة صح
+        { q: "7- بعد الدمج المدرسي أحد تصنيفات أشكال الدمج حسب الأنشطة والممارسات", answer: false }, // تصحيح: الدمج الأكاديمي
+        { q: "8- يرى المؤيدون لنظام الدمج أنه قد يتأثر العاديون ببعض العادات السلبية للمعاقين", answer: false }, // هذا رأي المعارضين
+        { q: "9- تعد مواجهة الأعداد المتزايدة من ذوي الاحتياجات الخاصة من أهداف الدمج", answer: true }, // علامة صح
+        { q: "10- يتم رفض حالات الإعاقة الحركية السمعية أو الإعاقة الحركية البصرية في مدارس الدمج", answer: false } // يمكن دمجهم
+    ];
+
+    let score = 0;
+    const scoreElement = document.getElementById('live-score');
+
+    function renderQuestions() {
+        const mcqContainer = document.getElementById('mcq-section');
+        const tfContainer = document.getElementById('tf-section');
+
+        // عرض MCQ
+        mcqs.forEach((item, index) => {
+            let optionsHtml = '';
+            item.options.forEach((opt, i) => {
+                optionsHtml += `
+                    <label id="label_mcq_${index}_${i}" onclick="checkMCQ(${index}, ${i}, ${item.answer}, '${item.options[item.answer]}')">
+                        <input type="radio" name="mcq_${index}" value="${i}">
+                        ${opt}
+                    </label>
+                `;
+            });
+
+            mcqContainer.innerHTML += `
+                <div class="question">
+                    <div class="question-text">${item.q}</div>
+                    <div class="options">${optionsHtml}</div>
+                    <div class="feedback" id="feedback_mcq_${index}"></div>
+                </div>
+            `;
+        });
+
+        // عرض TF
+        tfs.forEach((item, index) => {
+            tfContainer.innerHTML += `
+                <div class="question">
+                    <div class="question-text">${item.q}</div>
+                    <div class="options">
+                        <label id="label_tf_${index}_true" onclick="checkTF(${index}, true, ${item.answer})">
+                            <input type="radio" name="tf_${index}" value="true"> ✓ صح
+                        </label>
+                        <label id="label_tf_${index}_false" onclick="checkTF(${index}, false, ${item.answer})">
+                            <input type="radio" name="tf_${index}" value="false"> ✗ خطأ
+                        </label>
+                    </div>
+                    <div class="feedback" id="feedback_tf_${index}"></div>
+                </div>
+            `;
+        });
+    }
+
+    // دوال التصحيح الفوري
+    function checkMCQ(index, selectedValue, correctValue, correctText) {
+        const radios = document.getElementsByName(`mcq_${index}`);
+        for (let r of radios) r.disabled = true;
+
+        const feedbackEl = document.getElementById(`feedback_mcq_${index}`);
+        const selectedLabel = document.getElementById(`label_mcq_${index}_${selectedValue}`);
+        const correctLabel = document.getElementById(`label_mcq_${index}_${correctValue}`);
+        
+        feedbackEl.style.display = 'block';
+
+        if (selectedValue === correctValue) {
+            score++;
+            selectedLabel.classList.add('option-correct');
+            feedbackEl.innerHTML = `✅ إجابة صحيحة!`;
+            feedbackEl.className = "feedback correct-text";
+        } else {
+            selectedLabel.classList.add('option-wrong');
+            correctLabel.classList.add('option-correct');
+            feedbackEl.innerHTML = `❌ إجابة خاطئة. الإجابة الصحيحة: ${correctText}`;
+            feedbackEl.className = "feedback incorrect-text";
+        }
+        scoreElement.innerText = score;
+    }
+
+    function checkTF(index, selectedValue, correctValue) {
+        const radios = document.getElementsByName(`tf_${index}`);
+        for (let r of radios) r.disabled = true;
+
+        const feedbackEl = document.getElementById(`feedback_tf_${index}`);
+        const selectedLabel = document.getElementById(`label_tf_${index}_${selectedValue}`);
+        const correctLabel = document.getElementById(`label_tf_${index}_${correctValue}`);
+        
+        feedbackEl.style.display = 'block';
+
+        if (selectedValue === correctValue) {
+            score++;
+            selectedLabel.classList.add('option-correct');
+            feedbackEl.innerHTML = `✅ إجابة صحيحة!`;
+            feedbackEl.className = "feedback correct-text";
+        } else {
+            selectedLabel.classList.add('option-wrong');
+            correctLabel.classList.add('option-correct');
+            feedbackEl.innerHTML = `❌ إجابة خاطئة. الإجابة الصحيحة هي: ${correctValue ? 'صح ✓' : 'خطأ ✗'}`;
+            feedbackEl.className = "feedback incorrect-text";
+        }
+        scoreElement.innerText = score;
+    }
+
+    window.onload = renderQuestions;
+</script>
+
+</body>
+</html>
